@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>X 共有 中京2R</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#15181d;--sub:#5b6472;--card:#fff;--line:#dde1e7;--acc:#111;--acc-fg:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#101215;--fg:#eceef1;--sub:#9aa3b0;--card:#1a1d22;--line:#2c3139;--acc:#eceef1;--acc-fg:#101215;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:15px;margin:0;color:var(--sub);font-weight:600}
+.acc{font-size:14px;color:var(--sub)}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:16px;width:100%;cursor:pointer}
+#share{background:var(--acc);color:var(--acc-fg);font-size:18px}
+.sub{background:var(--card);color:var(--fg);border:1px solid var(--line)}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0;font:inherit}
+.imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.imgs img{width:100%;border-radius:8px;border:1px solid var(--line)}
+#msg{min-height:1.4em;font-size:14px;color:var(--sub)}
+.reply{display:flex;flex-direction:column;gap:8px}
+</style></head><body><main>
+<h1>中京2R</h1>
+
+<button id="share" type="button" disabled>読み込み中…</button>
+<div id="msg"></div>
+<pre id="text">JUST競馬予想｜的中
+12.12 中京2R 3歳以上1勝クラス
+
+本命 カンレイスター 1着
+三連単 26,730円
+三連複 4,560円
+ワイド 1,000円
+
+回収率 1,196%
+人気ではなく、力で勝負する。
+#JUST競馬予想 #競馬予想 #中央競馬 #中京競馬</pre>
+<div class="imgs"><img src="1.png" alt="画像1"></div>
+<button class="sub" id="copy" type="button">本文だけコピー</button>
+<div class="reply"><pre>https://note.com/just_keiba/n/n09745f1b0b50</pre><button class="sub" id="copyreply" type="button">返信用のURLをコピー</button></div>
+</main>
+<script>
+const TEXT = "JUST競馬予想｜的中\n12.12 中京2R 3歳以上1勝クラス\n\n本命 カンレイスター 1着\n三連単 26,730円\n三連複 4,560円\nワイド 1,000円\n\n回収率 1,196%\n人気ではなく、力で勝負する。\n#JUST競馬予想 #競馬予想 #中央競馬 #中京競馬";
+const IMGS = ["1.png"];
+const REPLY = "https://note.com/just_keiba/n/n09745f1b0b50";
+const msg = document.getElementById('msg');
+const btn = document.getElementById('share');
+let files = null;
+function say(s){ msg.textContent = s; }
+function copy(s){
+  try { return navigator.clipboard.writeText(s).then(()=>true, ()=>false); }
+  catch(e) { return Promise.resolve(false); }
+}
+Promise.all(IMGS.map((u,i)=>fetch(u).then(r=>r.blob()).then(b=>new File([b], 'x_'+(i+1)+'.png', {type:'image/png'}))))
+  .then(fs=>{
+    files = fs;
+    if (navigator.canShare && navigator.canShare({files: fs})) {
+      btn.disabled = false; btn.textContent = 'Xで共有（画像＋本文）';
+    } else if (navigator.share) {
+      btn.disabled = false; btn.textContent = 'Xで共有（本文だけ）';
+      say('この端末は画像の共有に未対応です。画像は長押しで保存して添付してください');
+    } else {
+      btn.textContent = '共有に未対応の端末です'; say('本文コピーと画像の長押し保存を使ってください');
+    }
+  }).catch(()=>{ btn.disabled = false; btn.textContent = 'Xで共有（本文だけ）'; files = []; });
+btn.addEventListener('click', ()=>{
+  copy(TEXT);   // 本文が投稿画面に入らなかったとき用に、先にコピーしておく
+  const data = {text: TEXT};
+  if (files && files.length && navigator.canShare && navigator.canShare({files})) data.files = files;
+  navigator.share(data).then(()=>say('共有しました。本文が入っていなければ、投稿画面で長押し→ペースト'))
+    .catch(e=>{ if (e && e.name !== 'AbortError') say('共有できませんでした: ' + e.name); });
+});
+document.getElementById('copy').addEventListener('click', ()=>copy(TEXT).then(ok=>say(ok?'本文をコピーしました':'コピーできません。本文を長押しで選択してください')));
+const rb = document.getElementById('copyreply');
+if (rb) rb.addEventListener('click', ()=>copy(REPLY).then(ok=>say(ok?'返信用のURLをコピーしました':'コピーできません')));
+</script></body></html>
