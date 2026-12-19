@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>X 共有 園田10R</title>
+<title>X 共有 中山2R</title>
 <style>
 :root{--bg:#f6f7f9;--fg:#15181d;--sub:#5b6472;--card:#fff;--line:#dde1e7;--acc:#111;--acc-fg:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#101215;--fg:#eceef1;--sub:#9aa3b0;--card:#1a1d22;--line:#2c3139;--acc:#eceef1;--acc-fg:#101215;color-scheme:dark}}
@@ -19,27 +19,32 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px
 #msg{min-height:1.4em;font-size:14px;color:var(--sub)}
 .reply{display:flex;flex-direction:column;gap:8px}
 </style></head><body><main>
-<h1>園田10R</h1>
+<h1>中山2R</h1>
 
 <button id="share" type="button" disabled>読み込み中…</button>
 <div id="msg"></div>
-<pre id="text">JUST競馬予想｜的中
-12.4 園田10R C1
+<pre id="text">🎯SINGAN AI予想 的中
+12/19(土) 中山2R 2歳未勝利 ダ1800m
 
-馬連 1,510円
-ワイド 430円
+1着 ○1 セイウンラミエル(2人気)
+2着 ◎9 ベルグラース(1人気)
+3着 △6 チークキス(6人気)
 
-回収率 108%
-人気ではなく、力で勝負する。
-#JUST競馬予想 #競馬予想 #地方競馬 #園田競馬</pre>
+3連単 1→9→6 3,000円
+ワイド 6-9 420円 ほか1点
+
+投資3,200円→払戻3,580円
+回収率112%
+
+#競馬予想 #SINGAN #AI予想 #中山競馬</pre>
 <div class="imgs"><img src="1.png" alt="画像1"></div>
 <button class="sub" id="copy" type="button">本文だけコピー</button>
-<div class="reply"><pre>https://note.com/just_keiba/n/n5a1894b031aa</pre><button class="sub" id="copyreply" type="button">返信用のURLをコピー</button></div>
+<div class="reply"><pre>https://note.com/singankeiba/n/nb7763d0799ab</pre><button class="sub" id="copyreply" type="button">返信用のURLをコピー</button></div>
 </main>
 <script>
-const TEXT = "JUST競馬予想｜的中\n12.4 園田10R C1\n\n馬連 1,510円\nワイド 430円\n\n回収率 108%\n人気ではなく、力で勝負する。\n#JUST競馬予想 #競馬予想 #地方競馬 #園田競馬";
+const TEXT = "🎯SINGAN AI予想 的中\n12/19(土) 中山2R 2歳未勝利 ダ1800m\n\n1着 ○1 セイウンラミエル(2人気)\n2着 ◎9 ベルグラース(1人気)\n3着 △6 チークキス(6人気)\n\n3連単 1→9→6 3,000円\nワイド 6-9 420円 ほか1点\n\n投資3,200円→払戻3,580円\n回収率112%\n\n#競馬予想 #SINGAN #AI予想 #中山競馬";
 const IMGS = ["1.png"];
-const REPLY = "https://note.com/just_keiba/n/n5a1894b031aa";
+const REPLY = "https://note.com/singankeiba/n/nb7763d0799ab";
 const msg = document.getElementById('msg');
 const btn = document.getElementById('share');
 let files = null;
